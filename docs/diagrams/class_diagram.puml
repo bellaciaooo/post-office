@@ -1,0 +1,26 @@
+@startuml ClassDiagram
+class User {
+  +id: UUID
+  +email: string
+  +name: string
+}
+
+class Mail {
+  +id: UUID
+  +senderId: UUID
+  +recipient: string
+  +status: MailStatus
+  +createdAt: datetime
+}
+
+class Notification {
+  +id: UUID
+  +userId: UUID
+  +type: string
+  +payload: JSON
+  +sentAt: datetime
+}
+
+User "1" -- "*" Mail : "sends/receives"
+User "1" -- "*" Notification : "owns"
+@enduml

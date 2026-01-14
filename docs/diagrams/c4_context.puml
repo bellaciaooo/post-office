@@ -1,0 +1,15 @@
+@startuml C4_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+Person(user, "End User", "Uses the web frontend")
+System_Boundary(s1, "Post Office System") {
+  System(api, "API Gateway", "Exposes REST APIs to frontend")
+  System(mail, "Mail Service", "Handles creation and delivery of mails")
+  System(notification, "Notification Service", "Delivers notifications to users")
+  System(tracking, "Tracking Service", "Handles tracking events")
+}
+Rel(user, api, "Uses")
+Rel(api, mail, "Create/send mail")
+Rel(api, notification, "Request notifications")
+Rel(api, tracking, "Publish/consume tracking events")
+Rel_Back(api, user, "Auth / user info")
+@enduml

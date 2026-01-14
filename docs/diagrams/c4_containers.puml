@@ -1,0 +1,23 @@
+@startuml C4_Containers
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+Person(user, "End User")
+System_Boundary(s1, "Post Office") {
+  Container(frontend, "Frontend (SPA)", "JavaScript/NGINX", "User interface")
+  Container(api, "API Gateway", "Python/FastAPI", "Routes requests, authentication")
+  Container(mailSvc, "Mail Service", "Python", "Creates mail, enqueues to RabbitMQ")
+  Container(mailWorker, "Mail Worker", "Python", "Consumes RabbitMQ, sends mail")
+  Container(notificationSvc, "Notification Service", "Python", "Publishes/subscribes to Kafka + Redis cache")
+  Container(kafka, "Kafka", "Event streaming")
+  Container(rabbit, "RabbitMQ", "AMQP broker")
+  Container(redis, "Redis", "Cache / pubsub")
+  Container(faas, "Generate Receipt (FAAS)", "Python", "Generates receipts on events")
+}
+Rel(user, frontend, "Uses")
+Rel(frontend, api, "REST")
+Rel(api, mailSvc, "HTTP/REST")
+Rel(mailSvc, rabbit, "Enqueue mail")
+Rel(mailWorker, mailSvc, "Consume from RabbitMQ")
+Rel(mailWorker, notificationSvc, "Publish events to Kafka")
+Rel(notificationSvc, kafka, "Produce/Consume")
+Rel(notificationSvc, redis, "Cache / ephemeral state")
+@enduml
