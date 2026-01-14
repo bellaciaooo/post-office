@@ -125,28 +125,3 @@ sequenceDiagram
 
 ```
 
-## 6. UML Deployment Diagram
-
-This diagram shows how services are deployed within Docker-based environment.
-
-```mermaid
-deploymentDiagram
-    node "Docker Host" {
-        component "nginx"
-        component "frontend"
-        component "api-gateway"
-        component "user-service"
-        component "mail-service"
-        component "mail-worker"
-        component "notification-service"
-        component "notification-worker"
-        component "tracking-worker"
-        component "kafka"
-        component "zookeeper"
-        component "rabbitmq"
-        component "redis"
-    }
-
-```
-
-
